@@ -38,8 +38,13 @@ const getResults = async (requestKey) => {
     return mockCategories[requestKey];
   }
 
-  const response = await axios.get(requests[requestKey]);
-  return response.data.results;
+  try {
+    const response = await axios.get(requests[requestKey]);
+    return response.data.results;
+  } catch (error) {
+    console.error(`Falling back to mock data for ${requestKey}`, error);
+    return mockCategories[requestKey];
+  }
 };
 
 export const fetchNetflixOriginals = async () => {
@@ -87,17 +92,26 @@ export const fetchMovieTrailer = async (movie) => {
     };
   }
 
-  const mediaType = getMediaType(movie);
-  const response = await axios.get(
-    `${BASE_URL}/${mediaType}/${movie.id}/videos?api_key=${API_KEY}&language=en-US`
-  );
+  try {
+    const mediaType = getMediaType(movie);
+    const response = await axios.get(
+      `${BASE_URL}/${mediaType}/${movie.id}/videos?api_key=${API_KEY}&language=en-US`
+    );
 
-  const results = response.data.results || [];
-  const trailer =
-    results.find((video) => video.site === 'YouTube' && video.type === 'Trailer' && video.official) ||
-    results.find((video) => video.site === 'YouTube' && video.type === 'Trailer') ||
-    results.find((video) => video.site === 'YouTube' && video.type === 'Teaser') ||
-    null;
+    const results = response.data.results || [];
+    const trailer =
+      results.find((video) => video.site === 'YouTube' && video.type === 'Trailer' && video.official) ||
+      results.find((video) => video.site === 'YouTube' && video.type === 'Trailer') ||
+      results.find((video) => video.site === 'YouTube' && video.type === 'Teaser') ||
+      null;
 
-  return trailer;
+    return trailer;
+  } catch (error) {
+    console.error(`Trailer request failed for ${movie.title || movie.name}`, error);
+    return {
+      site: 'YouTube',
+      key: 'dQw4w9WgXcQ',
+      name: `${movie.title || movie.name} Trailer`,
+    };
+  }
 };
