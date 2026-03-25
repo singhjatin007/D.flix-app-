@@ -2,7 +2,8 @@
   position: relative;
   color: white;
   object-fit: contain;
-  height: 448px;
+  min-height: 520px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
 }
 
 .banner__topbar {
@@ -19,7 +20,7 @@
   display: inline-block;
   color: #e50914;
   font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
-  font-size: 2.4rem;
+  font-size: 2.7rem;
   font-weight: 900;
   letter-spacing: 0.04em;
   line-height: 1;
@@ -30,28 +31,37 @@
 
 .banner__contents {
   margin-left: 30px;
-  padding-top: 140px;
-  height: 190px;
+  padding-top: 170px;
+  padding-bottom: 3rem;
+  min-height: 220px;
+  max-width: 620px;
+  position: relative;
+  z-index: 1;
 }
 
 .banner__title {
-  font-size: 3rem;
+  margin: 0;
+  font-size: clamp(2.6rem, 6vw, 4.4rem);
   font-weight: 800;
-  padding-bottom: 0.3rem;
+  line-height: 0.95;
+  padding-bottom: 0.6rem;
+  text-wrap: balance;
 }
 
 .banner__description {
-  width: 45rem;
+  margin: 0;
   line-height: 1.3;
   padding-top: 1rem;
-  font-size: 0.8rem;
-  max-width: 360px;
-  height: 80px;
+  font-size: 0.98rem;
+  max-width: 520px;
+  min-height: 80px;
+  color: rgba(255, 255, 255, 0.88);
 }
 
 .banner__buttons {
   display: flex;
   gap: 10px;
+  margin-top: 1rem;
 }
 
 .banner__button {
@@ -60,18 +70,18 @@
   outline: none;
   border: none;
   font-weight: 700;
-  border-radius: 0.2vw;
-  padding-left: 2rem;
-  padding-right: 2rem;
-  margin-right: 1rem;
-  padding-top: 0.5rem;
-  background-color: rgba(51, 51, 51, 0.5);
-  padding-bottom: 0.5rem;
+  border-radius: 999px;
+  padding-left: 1.4rem;
+  padding-right: 1.4rem;
+  padding-top: 0.75rem;
+  background-color: rgba(255, 255, 255, 0.12);
+  padding-bottom: 0.75rem;
+  backdrop-filter: blur(8px);
 }
 
 .banner__button:hover {
-  color: #000;
-  background-color: #e6e6e6;
+  color: #fff;
+  background-color: #e50914;
   transition: all 0.2s;
 }
 

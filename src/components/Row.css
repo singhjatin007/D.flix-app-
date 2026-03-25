@@ -1,13 +1,22 @@
 .row {
   margin-left: 20px;
+  margin-bottom: 1rem;
   color: white;
+}
+
+.row h2 {
+  margin: 0 0 0.35rem;
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
 }
 
 .row__posters {
   display: flex;
   overflow-y: hidden;
   overflow-x: scroll;
-  padding: 20px;
+  gap: 12px;
+  padding: 20px 20px 20px 0;
 }
 
 .row__posters::-webkit-scrollbar {
@@ -15,13 +24,19 @@
 }
 
 .row__poster {
-  object-fit: contain;
-  width: 100%;
-  max-height: 100px;
-  margin-right: 10px;
-  transition: transform 450ms;
+  flex: 0 0 180px;
+  width: 180px;
+  height: 270px;
+  object-fit: cover;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.04);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
+  transition: transform 250ms ease, box-shadow 250ms ease, border-color 250ms ease;
 }
 
 .row__poster:hover {
-  transform: scale(1.08);
+  transform: translateY(-6px) scale(1.03);
+  box-shadow: 0 18px 34px rgba(0, 0, 0, 0.35);
+  border-color: rgba(229, 9, 20, 0.3);
 }
