@@ -85,11 +85,7 @@ export const fetchMovieTrailer = async (movie) => {
   }
 
   if (!hasValidApiKey) {
-    return {
-      site: 'YouTube',
-      key: 'dQw4w9WgXcQ',
-      name: `${movie.title || movie.name} Trailer`,
-    };
+    return null;
   }
 
   try {
@@ -108,10 +104,6 @@ export const fetchMovieTrailer = async (movie) => {
     return trailer;
   } catch (error) {
     console.error(`Trailer request failed for ${movie.title || movie.name}`, error);
-    return {
-      site: 'YouTube',
-      key: 'dQw4w9WgXcQ',
-      name: `${movie.title || movie.name} Trailer`,
-    };
+    return null;
   }
 };

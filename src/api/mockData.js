@@ -1,8 +1,32 @@
-const makePoster = (title) =>
-  `https://placehold.co/500x750/111111/e5e5e5?text=${encodeURIComponent(title)}`;
+const createSvgDataUrl = (width, height, title, accent, subtitle) => {
+  const svg = `
+    <svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}">
+      <defs>
+        <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1">
+          <stop offset="0%" stop-color="#0f0f10" />
+          <stop offset="100%" stop-color="${accent}" />
+        </linearGradient>
+      </defs>
+      <rect width="100%" height="100%" fill="url(#bg)" />
+      <rect x="24" y="24" width="${width - 48}" height="${height - 48}" rx="24" fill="rgba(0,0,0,0.22)" stroke="rgba(255,255,255,0.12)" />
+      <text x="50%" y="44%" text-anchor="middle" fill="#ffffff" font-size="${Math.max(
+        28,
+        Math.floor(width / 12)
+      )}" font-family="Arial, Helvetica, sans-serif" font-weight="700">${title}</text>
+      <text x="50%" y="56%" text-anchor="middle" fill="rgba(255,255,255,0.82)" font-size="${Math.max(
+        16,
+        Math.floor(width / 28)
+      )}" font-family="Arial, Helvetica, sans-serif">${subtitle}</text>
+    </svg>
+  `;
+
+  return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`;
+};
+
+const makePoster = (title) => createSvgDataUrl(500, 750, title, '#8b0000', 'D.flix');
 
 const makeBackdrop = (title) =>
-  `https://placehold.co/1280x720/1f1f1f/ffffff?text=${encodeURIComponent(title)}`;
+  createSvgDataUrl(1280, 720, title, '#222b45', 'Only on D.flix');
 
 const createMovie = (id, title, overview, extra = {}) => ({
   id,
