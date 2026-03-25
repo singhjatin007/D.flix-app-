@@ -6,6 +6,7 @@ import { fetchMovieTrailer } from '../api/tmdb.js';
 function Modal({ movie, onClose }) {
   const [trailer, setTrailer] = useState(null);
   const [isLoadingTrailer, setIsLoadingTrailer] = useState(false);
+  const hasTrailer = trailer?.site === 'YouTube';
 
   useEffect(() => {
     let ignore = false;
@@ -49,7 +50,7 @@ function Modal({ movie, onClose }) {
         <button className="modal__close" onClick={onClose} aria-label="Close modal">
           X
         </button>
-        {trailer?.site === 'YouTube' ? (
+        {hasTrailer ? (
           <div className="modal__videoWrapper">
             <iframe
               className="modal__video"
@@ -68,8 +69,8 @@ function Modal({ movie, onClose }) {
         )}
         <h2>{movie.title || movie.name}</h2>
         {isLoadingTrailer && <p className="modal__status">Loading trailer...</p>}
-        {!isLoadingTrailer && !trailer && (
-          <p className="modal__status">Trailer not available for this title.</p>
+        {!isLoadingTrailer && !hasTrailer && (
+          <p className="modal__status modal__status--muted">No TMDB trailer available</p>
         )}
         <p>{movie.overview}</p>
         <p>Release Date: {movie.release_date || movie.first_air_date}</p>
