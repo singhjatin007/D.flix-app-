@@ -1,6 +1,6 @@
 import React from 'react';
 import './Row.css';
-import { getImageUrl } from '../api/images.js';
+import { getFallbackImage, getImageUrl } from '../api/images.js';
 
 function Row({ title, movies, onMovieClick }) {
   return (
@@ -11,8 +11,12 @@ function Row({ title, movies, onMovieClick }) {
           <img
             key={movie.id}
             className="row__poster"
-            src={getImageUrl(movie.poster_path)}
+            src={getImageUrl(movie.poster_path) || getFallbackImage(movie.title || movie.name)}
             alt={movie.title || movie.name}
+            onError={(event) => {
+              event.currentTarget.onerror = null;
+              event.currentTarget.src = getFallbackImage(movie.title || movie.name);
+            }}
             onClick={() => onMovieClick(movie)}
           />
         ))}

@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import './Modal.css';
-import { getImageUrl } from '../api/images.js';
+import { getFallbackImage, getImageUrl } from '../api/images.js';
 import { fetchMovieTrailer } from '../api/tmdb.js';
 
 function Modal({ movie, onClose }) {
@@ -63,8 +63,12 @@ function Modal({ movie, onClose }) {
         ) : (
           <img
             className="modal__poster"
-            src={getImageUrl(movie.poster_path)}
+            src={getImageUrl(movie.poster_path) || getFallbackImage(movie.title || movie.name)}
             alt={movie.title || movie.name}
+            onError={(event) => {
+              event.currentTarget.onerror = null;
+              event.currentTarget.src = getFallbackImage(movie.title || movie.name);
+            }}
           />
         )}
         <h2>{movie.title || movie.name}</h2>

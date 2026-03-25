@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import './Banner.css';
-import { getImageUrl } from '../api/images.js';
+import { getFallbackImage, getImageUrl } from '../api/images.js';
 
 function Banner({ netflixOriginals }) {
   const [movie, setMovie] = useState(null);
@@ -20,7 +20,7 @@ function Banner({ netflixOriginals }) {
       className="banner"
       style={{
         backgroundSize: 'cover',
-        backgroundImage: `url("${getImageUrl(movie?.backdrop_path, 'original')}")`,
+        backgroundImage: `url("${getImageUrl(movie?.backdrop_path, 'original') || getFallbackImage(movie?.title || movie?.name, 'banner')}")`,
         backgroundPosition: 'center center',
       }}
     >

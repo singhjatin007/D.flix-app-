@@ -1,6 +1,6 @@
 import { useMemo, useRef, useState } from 'react';
 import './RecommendationSlider.css';
-import { getImageUrl } from '../api/images.js';
+import { getFallbackImage, getImageUrl } from '../api/images.js';
 
 function RecommendationSlider({ recommendations, onMovieClick }) {
   const filterEntries = useMemo(
@@ -57,7 +57,7 @@ function RecommendationSlider({ recommendations, onMovieClick }) {
             onClick={() => scrollSlider(-1)}
             aria-label="Scroll recommendations left"
           >
-            ‹
+            {'<'}
           </button>
           <button
             className="recommendations__nav"
@@ -65,7 +65,7 @@ function RecommendationSlider({ recommendations, onMovieClick }) {
             onClick={() => scrollSlider(1)}
             aria-label="Scroll recommendations right"
           >
-            ›
+            {'>'}
           </button>
         </div>
       </div>
@@ -96,8 +96,12 @@ function RecommendationSlider({ recommendations, onMovieClick }) {
           >
             <img
               className="recommendations__poster"
-              src={getImageUrl(movie.poster_path)}
+              src={getImageUrl(movie.poster_path) || getFallbackImage(movie.title || movie.name)}
               alt={movie.title || movie.name}
+              onError={(event) => {
+                event.currentTarget.onerror = null;
+                event.currentTarget.src = getFallbackImage(movie.title || movie.name);
+              }}
             />
             <div className="recommendations__meta">
               <h3>{movie.title || movie.name}</h3>
