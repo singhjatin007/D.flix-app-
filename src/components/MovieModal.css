@@ -1,0 +1,7 @@
+.modalBackdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.75); display: flex; align-items: center; justify-content: center; z-index: 50; }
+.modal { background: #181818; color: white; border-radius: 12px; max-width: 800px; width: min(95vw, 800px); padding: 1.2rem; display: grid; grid-template-columns: 160px 1fr; gap: 1rem; }
+.modal__close { position: absolute; top: 1rem; right: 1rem; background: rgba(255,255,255,0.15); border: none; border-radius: 50%; width: 32px; height: 32px; color: #fff; }
+.modal__poster { width: 100%; height: auto; border-radius: 8px; }
+.modal__details { overflow-y: auto; max-height: 70vh; }
+.modal__details h2 { margin-top: 0; }
+.modal__details p { line-height: 1.4; }

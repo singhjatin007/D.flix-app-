@@ -1,0 +1,12 @@
+.app {
+  background-color: #111;
+  color: white;
+}
+
+.error {
+  color: red;
+  text-align: center;
+  padding: 10px;
+}
+
+main { padding: 1rem 2rem 2rem; }
