@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useMemo } from 'react';
 import './App.css';
 import Row from './components/Row';
 import Banner from './components/Banner';
@@ -9,6 +9,7 @@ import { fetchNetflixOriginals, fetchTrending, fetchTopRated, fetchActionMovies,
 function App() {
     const [selectedMovie, setSelectedMovie] = useState(null);
     const [showModal, setShowModal] = useState(false);
+    const [searchTerm, setSearchTerm] = useState('');
     const [netflixOriginals, setNetflixOriginals] = useState([]);
     const [trending, setTrending] = useState([]);
     const [topRated, setTopRated] = useState([]);
@@ -68,11 +69,78 @@ function App() {
       setSelectedMovie(null);
       setShowModal(false);
     };
+
+    const normalizedSearch = searchTerm.trim().toLowerCase();
+
+    const searchResults = useMemo(() => {
+      if (!normalizedSearch) {
+        return [];
+      }
+
+      const allMovies = [
+        ...netflixOriginals,
+        ...trending,
+        ...topRated,
+        ...actionMovies,
+        ...comedyMovies,
+        ...horrorMovies,
+        ...romanceMovies,
+        ...documentaries,
+      ];
+
+      const uniqueMovies = new Map();
+
+      allMovies.forEach((movie) => {
+        if (!movie?.id) {
+          return;
+        }
+
+        uniqueMovies.set(movie.id, movie);
+      });
+
+      return Array.from(uniqueMovies.values()).filter((movie) => {
+        const title = (movie.title || movie.name || movie.original_name || '').toLowerCase();
+        return title.includes(normalizedSearch);
+      });
+    }, [
+      normalizedSearch,
+      netflixOriginals,
+      trending,
+      topRated,
+      actionMovies,
+      comedyMovies,
+      horrorMovies,
+      romanceMovies,
+      documentaries,
+    ]);
   
   return (
       <div className="app">
         {error && <div className="error">{error}</div>}
         <Banner netflixOriginals={netflixOriginals} />
+        <div className="search">
+          <input
+            className="search__input"
+            type="search"
+            placeholder="Search movies and shows..."
+            value={searchTerm}
+            onChange={(event) => setSearchTerm(event.target.value)}
+            aria-label="Search movies and shows"
+          />
+        </div>
+        {normalizedSearch ? (
+          <>
+            <Row
+              title={`Search Results (${searchResults.length})`}
+              movies={searchResults}
+              onMovieClick={handleMovieClick}
+            />
+            {searchResults.length === 0 && (
+              <p className="search__empty">No matches found. Try a different title.</p>
+            )}
+          </>
+        ) : (
+          <>
         <RecommendationSlider
           recommendations={{
             Trending: trending,
@@ -92,6 +160,8 @@ function App() {
         <Row title="Horror Movies" movies={horrorMovies} onMovieClick={handleMovieClick} />
         <Row title="Romance Movies" movies={romanceMovies} onMovieClick={handleMovieClick} />
         <Row title="Documentaries" movies={documentaries} onMovieClick={handleMovieClick} />
+          </>
+        )}
         {showModal && <Modal movie={selectedMovie} onClose={handleCloseModal} />}
       </div>
     );

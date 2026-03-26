@@ -27,3 +27,34 @@
   background-size: 28px 28px;
   mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.5), transparent 80%);
 }
+
+.search {
+  padding: 1.25rem 3vw 0.5rem;
+}
+
+.search__input {
+  width: min(720px, 100%);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.4);
+  color: #ffffff;
+  padding: 0.8rem 1rem;
+  font-size: 0.98rem;
+  outline: none;
+  backdrop-filter: blur(6px);
+}
+
+.search__input::placeholder {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.search__input:focus {
+  border-color: rgba(229, 9, 20, 0.85);
+  box-shadow: 0 0 0 3px rgba(229, 9, 20, 0.22);
+}
+
+.search__empty {
+  color: rgba(255, 255, 255, 0.86);
+  margin: 0.75rem 3vw 0;
+  font-size: 0.95rem;
+}
